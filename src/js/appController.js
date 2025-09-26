@@ -66,8 +66,7 @@ define([
         detail: { label: "Dashboard", iconClass: "oj-ux-ico-bar-chart" },
       },
       { path: "almsController", detail: { label: "Reports" } },
-      { path: "addAsset", detail: {label: "Add Asset"}},
-      { path: "addLiability", detail: {label: "Add Liability"}}
+      { path: "addAsset", detail: {label: "Add Asset"}}
     ];
 
     const router = new CoreRouter(navData, {
