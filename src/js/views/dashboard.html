@@ -1,0 +1,15 @@
+<div class="container mt-5">
+  <!-- Check authorization -->
+  <div data-bind="if: isAuthorized">
+    <div class="alert alert-success">
+      Welcome, <span data-bind="text: userEmail"></span>!
+    </div>
+    <p>This is your dashboard content.</p>
+  </div>
+
+  <div data-bind="ifnot: isAuthorized">
+    <div class="alert alert-danger">
+      Unauthorized! Please login to access this page.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="oj-hybrid-padding" data-bind="if: isAuthorized">
+  <h1>ALM Dashboard</h1>
+  <oj-button on-oj-action="[[fetchReport]]" class="oj-sm-margin-2x-top">Generate Report</oj-button>
+
+  <!-- Executive Summary -->
+  <oj-card class="oj-sm-margin-4x-top">
+    <div slot="header"><h3>Executive Summary</h3></div>
+    <div>
+      <p>Status: <span data-bind="text: executiveSummary().overallStatus"></span> 
+         <span data-bind="text: executiveSummary().statusIcon"></span></p>
+      <p>Overall Score: <span data-bind="text: executiveSummary().overallScore"></span></p>
+    </div>
+  </oj-card>
+
+  <!-- Duration Analysis -->
+  <oj-card class="oj-sm-margin-4x-top">
+    <div slot="header"><h3>Duration Analysis</h3></div>
+    <oj-chart type="bar" title="Assets vs Liabilities Duration" 
+              data="[[durationChartData]]" series="[[durationChartData]]" groups="[['Assets', 'Liabilities']]">
+    </oj-chart>
+    <p>Status: <span data-bind="text: durationAnalysis().status"></span> 
+       <span data-bind="text: durationAnalysis().statusIcon"></span></p>
+  </oj-card>
+
+  <!-- Currency Analysis -->
+  <oj-card class="oj-sm-margin-4x-top">
+    <div slot="header"><h3>Currency Analysis</h3></div>
+    <p>Status: <span data-bind="text: currencyAnalysis().status"></span> 
+       <span data-bind="text: currencyAnalysis().statusIcon"></span></p>
+    <p>Match Percentage: <span data-bind="text: currencyAnalysis().matchPercentage"></span>%</p>
+  </oj-card>
+
+  <!-- Rate Type Analysis -->
+  <oj-card class="oj-sm-margin-4x-top">
+    <div slot="header"><h3>Rate Type Analysis</h3></div>
+    <oj-chart type="pie" title="Fixed vs Variable Assets & Liabilities" 
+              data="[[rateTypeChartData]]" series="[[rateTypeChartData]]">
+    </oj-chart>
+    <p>Status: <span data-bind="text: rateTypeAnalysis().status"></span> 
+       <span data-bind="text: rateTypeAnalysis().statusIcon"></span></p>
+  </oj-card>
+
+  <!-- Maturity Analysis Table -->
+  <oj-card class="oj-sm-margin-4x-top">
+    <div slot="header"><h4>Maturity Analysis</h4></div>
+    <p>Status: <span data-bind="text: maturityAnalysis().status"></span> 
+       <span data-bind="text: maturityAnalysis().statusIcon"></span></p>
+    <oj-table data="[[maturityTableData]]">
+      <thead>
+        <tr>
+          <th>Bucket</th>
+          <th>Assets</th>
+          <th>Liabilities</th>
+          <th>Gap</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody data-bind="foreach: maturityTableData">
+        <tr>
+          <td data-bind="text: bucket"></td>
+          <td data-bind="text: assets"></td>
+          <td data-bind="text: liabilities"></td>
+          <td data-bind="text: gap"></td>
+          <td data-bind="text: gapIcon"></td>
+        </tr>
+      </tbody>
+    </oj-table>
+  </oj-card>
+
+  <!-- Recommendations -->
+  <oj-card class="oj-sm-margin-4x-top">
+    <div slot="header"><h2>Recommendations</h2></div>
+    <ul data-bind="foreach: recommendations">
+      <li data-bind="text: $data"></li>
+    </ul>
+  </oj-card>
+
+  <!-- Yield Environment -->
+  <oj-card class="oj-sm-margin-4x-top">
+    <div slot="header"><h3>Yield Environment</h3></div>
+    <p><strong>Yield:</strong> <span data-bind="text: yieldEnvironment"></span></p>
+  </oj-card>
+</div>
+
+<div data-bind="ifnot: isAuthorized">
+  <div class="alert alert-danger">
+    Unauthorized! Please login to access this page.
+  </div>
+</div>

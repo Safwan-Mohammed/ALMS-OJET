@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+ Copyright (c) 2014, 2025, Oracle and/or its affiliates.
+ Licensed under The Universal Permissive License (UPL), Version 1.0
+ as shown at https://oss.oracle.com/licenses/upl/
+-->
+<html lang="en-us">
+  <head>
+    <title>Oracle JET Starter Template - Web Nav Bar</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1">
+    <link rel="icon" href="css/images/JET-Favicon-Red-32x32.png" type="image/x-icon" />
+
+    <!-- JET theme + fonts will be injected automatically -->
+    <!-- injector:theme -->
+    <!-- endinjector -->
+    <!-- injector:font -->
+    <!-- endinjector:font -->
+
+    <!-- App-specific styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css" type="text/css"/>
+  </head>
+
+  <body class="oj-web-applayout-body" data-bind="with: $root">
+    <!-- Template for rendering navigation items -->
+    <script type="text/html" id="navTemplate">
+      <li>
+        <a href="#">
+          <span :class="[['oj-navigationlist-item-icon ' + $data.detail.iconClass]]"></span>
+          <oj-bind-text value="[[$data.detail.label]]"></oj-bind-text>
+        </a>
+      </li>
+    </script>
+
+    <div id="globalBody" class="oj-web-applayout-page">
+      <div id="announce" tabindex="-1" class="send-off-screen" :aria-live="[[manner]]" aria-atomic="true">
+        <p id="ariaLiveMessage"><oj-bind-text value="[[message]]"></oj-bind-text></p>
+      </div>
+
+      <!-- ======= HEADER WITH LOGIN/LOGOUT ======= -->
+      <header role="banner" class="oj-web-applayout-header">
+        <div class="oj-web-applayout-max-width oj-flex-bar oj-sm-align-items-center">
+
+          <!-- Left/Middle: Logo + App name -->
+          <div class="oj-flex-bar-middle oj-sm-align-items-baseline">
+            <img class="oj-icon demo-oracle-icon" title="Oracle Logo" alt="Oracle Logo"/>
+            <h1 class="oj-sm-only-hide oj-web-applayout-header-title" title="Application Name">
+              <oj-bind-text value="[[appName]]"></oj-bind-text>
+            </h1>
+          </div>
+
+          <!-- Right: Login / Logout buttons -->
+          <div class="oj-flex-bar-end oj-sm-align-items-center">
+            <!-- Show when not logged in -->
+            <oj-button
+              class="oj-sm-margin-2x-end"
+              data-bind="visible: !isLoggedIn(), click: function(){ selection.path('login'); }">
+              Login
+            </oj-button>
+
+            <!-- Show when logged in -->
+            <oj-button
+              class="oj-sm-margin-2x-end"
+              data-bind="visible: isLoggedIn(), click: logout">
+              Logout
+            </oj-button>
+          </div>
+        </div>
+
+        <!-- Navigation bar -->
+        <div role="navigation" class="oj-web-applayout-max-width oj-web-applayout-navbar">
+          <oj-tab-bar id="navTabBar"
+                      data="[[navDataProvider]]"
+                      :class="[[{'oj-md-condense oj-md-justify-content-flex-end': !smScreen()}]]"
+                      display="[[smScreen() ? 'icons' : 'all']]"
+                      edge="top"
+                      item.renderer="[[KnockoutTemplateUtils.getRenderer('navTemplate', true)]]"
+                      selection="{{selection.path}}">
+          </oj-tab-bar>
+        </div>
+      </header>
+
+      <!-- Main module content -->
+      <oj-module role="main"
+                 class="oj-web-applayout-max-width oj-web-applayout-content"
+                 config="[[moduleAdapter.koObservableConfig]]">
+      </oj-module>
+
+      <!-- Footer -->
+      <footer class="oj-web-applayout-footer" role="contentinfo">
+        <div class="oj-web-applayout-footer-item oj-web-applayout-max-width">
+          <ul>
+            <oj-bind-for-each data="[[footerLinks]]">
+              <template>
+                <li>
+                  <a :id="[[$current.data.linkId]]" :href="[[$current.data.linkTarget]]">
+                    <oj-bind-text value="[[$current.data.name]]"></oj-bind-text>
+                  </a>
+                </li>
+              </template>
+            </oj-bind-for-each>
+          </ul>
+        </div>
+        <br/>
+        <div class="oj-web-applayout-footer-item oj-web-applayout-max-width oj-text-color-secondary oj-typography-body-sm">
+          Copyright © 2014, 2025 Oracle and/or its affiliates. All rights reserved.
+        </div>
+      </footer>
+    </div>
+
+    <!-- Script injections for RequireJS and app startup -->
+    <!-- injector:scripts -->
+    <!-- endinjector -->
+  </body>
+</html>

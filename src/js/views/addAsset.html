@@ -1,0 +1,62 @@
+<div class="oj-hybrid-padding" style="max-width:1000px; margin:auto;" data-bind="if: isAuthorized">
+  <h2 style="text-align:center; color:#2c3e50;">Assets Management</h2>
+
+
+  <oj-table id="assetTable" aria-label="Assets Table" data="[[assetDataProvider]]" selection-mode='{"row":"single"}'
+      columns='[
+              {"headerText": "ID", "field": "id"},
+              {"headerText": "Name", "field": "name"},
+              {"headerText": "Principal", "field": "principalAmount"},
+              {"headerText": "Rate", "field": "interestRate"},
+              {"headerText": "Maturity Date", "field": "maturityDate"},
+              {"headerText": "Currency", "field": "currency"},
+              {"headerText": "Type", "field": "type"},
+              {"headerText": "Actions", "template": "actionTemplate"}
+            ]'>
+      <oj-table-column-template slot="actionTemplate" data-oj-as="row">
+        <div style="display:flex; gap:5px;">
+          <oj-button on-oj-action="[[() => $root.editAsset(row.data.id)]]">
+            Update
+          </oj-button>
+          <oj-button on-oj-action="[[() => $root.deleteAsset(row.data.id)]]">
+            Delete
+          </oj-button>
+        </div>
+      </oj-table-column-template>
+
+    </oj-table>
+
+  <div id="assetForm" style="display:none; margin-top:30px; background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3 data-bind="text: formMode"></h3>
+
+    <oj-form-layout label-edge="top" max-columns="2" direction="row">
+      <oj-input-text label-hint="Asset ID" value="{{assetId}}" readonly="true"></oj-input-text>
+      <oj-input-text label-hint="Asset Name" value="{{assetName}}" required></oj-input-text>
+      <oj-input-number label-hint="Principal Amount" value="{{principalAmount}}" min="0" step="100" required></oj-input-number>
+      <oj-input-number label-hint="Interest Rate (%)" value="{{interestRate}}" min="0" max="100" step="0.01" required></oj-input-number>
+      <oj-input-date label-hint="Maturity Date" value="{{maturityDate}}" required></oj-input-date>
+      <oj-input-text label-hint="Currency" value="{{currency}}" required></oj-input-text>
+      <oj-switch label-hint="Is Fixed Rate?" value="{{isFixedRate}}"></oj-switch>
+      <oj-input-text label-hint="Type" value="{{type}}" required></oj-input-text>
+    </oj-form-layout>
+
+    <div style="margin-top:20px; text-align:center;">
+      <oj-button id="saveBtn" chroming="callToAction" on-oj-action="[[saveAsset]]">
+        Save
+      </oj-button>
+      <oj-button id="cancelBtn" chroming="outlined" on-oj-action="[[cancelForm]]">
+        Cancel
+      </oj-button>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; text-align:center;">
+    <oj-bind-text value="[[message]]" style="font-weight:bold; color:green;"></oj-bind-text>
+  </div>
+</div>
+
+<div data-bind="ifnot: isAuthorized">
+  <div class="alert alert-danger">
+    Unauthorized! Please login to access this page.
+  </div>
+</div>

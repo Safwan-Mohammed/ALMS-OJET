@@ -1,0 +1,72 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg p-4 rounded-3">
+        <h3 class="text-center mb-4">Create Account</h3>
+        <form data-bind="submit: handleSignup" novalidate>
+
+          <!-- Name -->
+          <div class="mb-3">
+            <label for="name" class="form-label">Full Name</label>
+            <input id="name" type="text" class="form-control"
+                   placeholder="Enter your full name"
+                   data-bind="value: name,
+                              event: { blur: validateName }">
+            <div class="text-danger small mt-1"
+                 data-bind="visible: nameError, text: nameError"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" class="form-control"
+                   placeholder="Enter your email"
+                   data-bind="value: email,
+                              event: { blur: validateEmail }">
+            <div class="text-danger small mt-1"
+                 data-bind="visible: emailError, text: emailError"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" type="password" class="form-control"
+                   placeholder="At least 8 characters"
+                   data-bind="value: password,
+                              event: { blur: validatePassword }">
+            <div class="text-danger small mt-1"
+                 data-bind="visible: passwordError, text: passwordError"></div>
+          </div>
+
+          <!-- Contact -->
+          <div class="mb-3">
+            <label for="contact" class="form-label">Contact Number</label>
+            <input id="contact" type="text" class="form-control"
+                   placeholder="10-digit mobile number"
+                   data-bind="value: contact,
+                              event: { blur: validateContact }">
+            <div class="text-danger small mt-1"
+                 data-bind="visible: contactError, text: contactError"></div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit"
+                  class="btn btn-success w-100 mt-3"
+                  data-bind="enable: formValid">
+            Sign Up
+          </button>
+
+          <!-- General Error -->
+          <div class="alert alert-danger mt-3" role="alert"
+               data-bind="visible: signupError, text: signupError"></div>
+
+          <!-- Link back to Login -->
+          <p class="text-center mt-4 mb-0">
+            Already have an account?
+            <a href="?ojr=login" class="text-decoration-none">Login here</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

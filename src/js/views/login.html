@@ -1,0 +1,67 @@
+<!-- src/js/views/login.html -->
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card shadow-lg p-4 rounded-3">
+        <h3 class="text-center mb-4">Sign In</h3>
+        <form data-bind="submit: handleLogin" novalidate>
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="username" class="form-label">Email</label>
+            <input
+              id="username"
+              type="email"
+              class="form-control"
+              placeholder="Enter email"
+              data-bind="value: email,
+                              event: { blur: validateEmail }"
+            />
+            <div
+              class="text-danger small mt-1"
+              data-bind="visible: emailError, text: emailError"
+            ></div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              id="password"
+              type="password"
+              class="form-control"
+              placeholder="Enter password"
+              data-bind="value: password,
+                              event: { blur: validatePassword }"
+            />
+            <div
+              class="text-danger small mt-1"
+              data-bind="visible: passwordError, text: passwordError"
+            ></div>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn-primary w-100 mt-3"
+            data-bind="enable: formValid"
+          >
+            Login
+          </button>
+
+          <!-- General Error -->
+          <div
+            class="alert alert-danger mt-3"
+            role="alert"
+            data-bind="visible: loginError, text: loginError"
+          ></div>
+
+          <!-- Sign Up Link -->
+          <p class="text-center mt-4 mb-0">
+            Not registered yet?
+            <a href="?ojr=signup" class="text-decoration-none">Sign Up</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
